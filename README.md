@@ -9,7 +9,7 @@ The system follows a reactive message-driven architecture:
 1.  **REST API**: A Spring Boot `@RestController` exposes an endpoint to create customers.
 2.  **Service Layer**: A Spring `@Service` processes the request and prepares the Kafka event.
 3.  **Spring Cloud Stream**: Uses `StreamBridge` to decouple the application logic from the Kafka broker.
-4.  **Kafka**: A Kafka broker running in KRaft mode (via Docker) acts as the message backbone.
+4.  **Kafka**: A Kafka broker acts as the message backbone. Integration tests use **Testcontainers** to automatically manage a Kafka instance.
 5.  **Karate Tests**: Integration tests that start the application, call the API, and verify both the HTTP response and the message produced in Kafka.
 
 **Flow:**
@@ -45,34 +45,21 @@ When a customer is created, a message is published to the `customer-created` top
 ### Getting Started
 
 #### Prerequisites
--   Docker and Docker Compose
+-   Docker Desktop (ensure it is running)
 -   Java 25
 -   Gradle 9.2+
 
-#### 1. Start the Kafka Server
-The POC uses Kafka in KRaft mode, which does not require Zookeeper.
-```bash
-docker compose up -d
-```
-Verify the container is running:
-```bash
-docker compose ps
-```
+#### 1. Run the Tests
+The tests are executed using the Karate TestRunner. The project uses **Testcontainers** to automatically start and stop a Kafka broker during the test execution.
 
-#### 2. Run the Tests
-The tests are executed using the Karate TestRunner, which launches the Spring Boot application on a random port.
 ```bash
 ./gradlew test
 ```
-The test report will be generated at `build/karate-reports/karate-summary.html` (or similar, depending on the Karate configuration).
 
-#### 3. Stop the Kafka Server
-```bash
-docker compose down
-```
+The test report will be generated at `build/karate-reports/karate-summary.html`.
 
 ### Project Structure
 -   `src/main/java`: Spring Boot application, controller, and service logic.
 -   `src/main/resources/application.yml`: Kafka binding configurations.
 -   `src/test/java`: Karate feature files, JUnit TestRunner, and Kafka Java helper.
--   `docker-compose.yml`: Kafka KRaft environment definition.
+-   `docker-compose.yml`: Kafka KRaft environment definition for manual application launch (not required for tests).

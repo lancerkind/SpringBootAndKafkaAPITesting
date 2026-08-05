@@ -16,8 +16,9 @@ public class KafkaHelper {
     private static final Logger logger = LoggerFactory.getLogger(KafkaHelper.class);
 
     public String consumeMessage(String topic) {
+        String bootstrapServers = System.getProperty("kafka.bootstrap.servers", "localhost:9092");
         Properties props = new Properties();
-        props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, "localhost:9092");
+        props.put(ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG, bootstrapServers);
         props.put(ConsumerConfig.GROUP_ID_CONFIG, "karate-helper");
         props.put(ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
         props.put(ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG, StringDeserializer.class.getName());
