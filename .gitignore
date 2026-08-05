@@ -1,0 +1,51 @@
+.gradle
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+.kotlin
+
+
+#**************
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Gradle
+.gradle/
+
+# Gradle wrapper - keep these tracked
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!gradlew
+!gradlew.bat
+
+# Java
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Test reports / generated reports
+target/
+reports/
+karate-reports/
+build/karate-reports/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment / local config
+.env
+.env.*
+*.local

@@ -1,0 +1,9 @@
+spring:
+  cloud:
+    stream:
+      bindings:
+        customerCreated-out-0:
+          destination: customer-created
+      kafka:
+        binder:
+          brokers: localhost:9092
